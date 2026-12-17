@@ -88,7 +88,7 @@ jobs:
           fetch-depth: 0
 
       - name: Verify git is usable
-        # deferred-work.md (story-1.11 review): `requires_git` SILENTLY SKIPS
+        # Found in the Story 1.11 review: `requires_git` SILENTLY SKIPS
         # test_every_recorded_commit_is_a_real_ancestor_that_touched_code and
         # test_evidence_file_is_fully_bound when git is unavailable, so a
         # git-less image sweeps the whole evidence tree green having proved

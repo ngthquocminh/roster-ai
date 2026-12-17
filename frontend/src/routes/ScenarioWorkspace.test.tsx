@@ -128,7 +128,7 @@ it("keeps the persistent context when a background refetch fails", async () => {
   expect(
     screen.getByRole("link", { name: "Change scenario" }),
   ).toBeInTheDocument();
-  // EXPERIENCE.md:122's approved stale label, naming when the shown values
+  // The approved stale label (docs/UX-RULES.md), naming when the shown values
   // were last confirmed rather than inventing new vocabulary.
   expect(
     screen.getByText("Stale — last verified at 2026-07-27 14:32"),

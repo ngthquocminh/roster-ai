@@ -165,7 +165,7 @@ Gate A has recorded readiness evidence. **Gate B has passed** ([release report](
 - **NFR35:** re-measured, and every threshold is met.
 - **Golden dataset:** 45 versioned cases (39 single-turn, 6 multi-turn), with at least 4 per allowed capability and 10 consequential/prohibited.
 
-The original 50-case floor became a ratchet at the actual count. The rationale is recorded in the PRD and `epics.md`: the stories expected to add cases prove invariants no model can reach. The report's `honest_gaps` list what Gate B does not cover, such as NFR35 with tracing on and hosted latency, and its `live_recorded_results` list what the live run recorded beside routing without deciding on it (policy-outcome and grounding misses, and capabilities with no counted live case).
+The original 50-case floor became a ratchet at the actual count. The reason is in [RELEASE-GATES.md](docs/RELEASE-GATES.md): the stories expected to add cases prove invariants no model can reach. The report's `honest_gaps` list what Gate B does not cover, such as NFR35 with tracing on and hosted latency, and its `live_recorded_results` list what the live run recorded beside routing without deciding on it (policy-outcome and grounding misses, and capabilities with no counted live case).
 
 | Limitation | Intended next step |
 |---|---|

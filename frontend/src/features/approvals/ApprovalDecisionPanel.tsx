@@ -162,7 +162,7 @@ export function ApprovalDecisionPanel({ approvalId }: Readonly<{ approvalId: str
   return (
     <section className="space-y-3" data-approval-panel={approvalId} ref={sectionRef} tabIndex={-1}>
       <ApprovalRequestCard approval={approval} />
-      {/* UX-DR32 / EXPERIENCE.md:189 -- the durable transition announces once,
+      {/* UX-DR32 and the accessibility floor -- the durable transition announces once,
           politely, whether it landed or was refused. */}
       <div aria-label="Approval decision status" aria-live="polite" role="status">
         {feedback ? (

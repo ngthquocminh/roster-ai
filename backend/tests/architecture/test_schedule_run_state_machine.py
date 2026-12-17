@@ -1,4 +1,4 @@
-"""Guard AD-7's ScheduleRun edges (ARCHITECTURE-SPINE.md:106-122)."""
+"""Guard AD-7's ScheduleRun edges (docs/adr/0007)."""
 from __future__ import annotations
 
 import ast

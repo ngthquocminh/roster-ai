@@ -146,7 +146,7 @@ def execute_schedule_run(
                     # continues: dropping the lease now would let a second
                     # worker start duplicate work while this solve is still in
                     # flight. Preempting the in-flight solve needs a
-                    # solver-level cancellation hook (deferred-work).
+                    # solver-level cancellation hook, which does not exist.
                     monitor.record_cancellation()
                 if not renewal.renewed:
                     # The row was re-leased under a newer fencing epoch. The

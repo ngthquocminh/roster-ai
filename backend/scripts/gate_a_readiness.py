@@ -9,11 +9,11 @@ Composes the three Story 1.11 building blocks:
 Usage (the ordering matters — see docs/EVIDENCE-CONVENTION.md)::
 
     git commit code                 # tree must be clean before measuring
-    # run the three suites, writing JUnit XML to _bmad-output/test-artifacts/gate-a/
+    # run the three suites, writing JUnit XML to .local/test-artifacts/gate-a/
     uv run --frozen python scripts/gate_a_readiness.py \
-        --pytest-xml   ../_bmad-output/test-artifacts/gate-a/pytest.xml \
-        --vitest-xml   ../_bmad-output/test-artifacts/gate-a/vitest.xml \
-        --playwright-xml ../_bmad-output/test-artifacts/gate-a/playwright.xml
+        --pytest-xml   ../.local/test-artifacts/gate-a/pytest.xml \
+        --vitest-xml   ../.local/test-artifacts/gate-a/vitest.xml \
+        --playwright-xml ../.local/test-artifacts/gate-a/playwright.xml
 
 Exits non-zero on any check that is missing, unbound, skipped or failing.
 AC2's "blocks the gate" is an enforcement obligation, not prose: a script that
@@ -114,9 +114,8 @@ def _evidence_result(
     an expiry mechanism. Evidence is a historical record: "at commit X, this
     measurement produced this result", true forever and reproduced by checking out
     X. See :func:`evidence_binding.audit_evidence_file`'s docstring for why its
-    rules are monotone by design, and `deferred-work.md:103` for the re-framing
-    (the ledger's original "evidence has no expiry" heading states the problem
-    wrongly).
+    rules are monotone by design. ("Evidence has no expiry", as this was first
+    recorded, states the problem wrongly.)
 
     Twenty-five of the thirty-three registry checks take fresh JUnit XML instead
     and do not come through here; eight are evidence-backed. Do not hand-edit
@@ -188,7 +187,7 @@ def _xml_provenance(
     * a **repo-relative path**, not the absolute machine-local one that made
       the recorded source unreachable from any other checkout;
     * a **sha256**, so the artifact the verdict was computed from is pinned
-      even though `_bmad-output/test-artifacts/` is deliberately gitignored;
+      even though `.local/test-artifacts/` is deliberately gitignored;
     * the run's own **timestamp**, checked against the commit date of
       `code.git_commit`.
 
@@ -652,7 +651,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     # already does. This module audits every other evidence file it reads
     # (`_evidence_result`) but never the report it writes, so it could — and
     # did — print `gate_a_passed: true` over an artifact bound to a docs-only
-    # commit. `_is_code_path` excludes `docs/`, `evidence/`, `_bmad-output/`
+    # commit. `_is_code_path` excludes `docs/`, `evidence/`
     # and `*.md`, so generating while HEAD is a doc or evidence commit
     # produces a report that proves nothing about the behaviour it measured.
     # The repo-wide convention sweep catches it, but only if someone re-runs

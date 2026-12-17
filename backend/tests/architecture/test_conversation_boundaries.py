@@ -42,7 +42,7 @@ SWEPT_PACKAGES = (
     BACKEND_ROOT / "application/ports",
 )
 
-# Known, ticketed AD-1 violations: module path -> the deferred-work.md entry that
+# Known, ticketed AD-1 violations: module path -> the ticket that
 # owns it, whose definition of done is deleting the entry here — so it is a real,
 # greppable value rather than a comment. Empty since 2026-10-05, when the last
 # three ports (scenario_catalogue, membership, site_baseline) typed `connection`
@@ -106,5 +106,5 @@ def test_every_allowed_leak_still_exists_and_still_leaks() -> None:
         assert path.exists(), f"{relative} is allow-listed but no longer exists"
         assert forbidden_imports(path.read_text(encoding="utf-8")), (
             f"{relative} no longer leaks — delete its ALLOWED_LEAKS entry and "
-            "close the deferred-work item"
+            "close its ticket"
         )

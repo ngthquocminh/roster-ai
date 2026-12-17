@@ -443,7 +443,7 @@ GATE_A_CHECKS: tuple[GateACheck, ...] = (
         description=(
             "Recorded accessibility evidence from automated coverage. Manual "
             "assistive-technology verification is explicitly descoped for "
-            "this portfolio MVP (see EXPERIENCE.md's Accessibility Floor and "
+            "this portfolio MVP (see docs/UX-RULES.md's accessibility floor and "
             "docs/GATE-A-RUNBOOK.md)."
         ),
         evidence_path=(

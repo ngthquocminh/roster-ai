@@ -10,7 +10,7 @@ as history.
 
     uv run --frozen python -m evals.live_multi_turn                 # 3 recorded runs
     uv run --frozen python -m evals.live_multi_turn --runs 1 --allow-dirty \\
-        --output ../_bmad-output/test-artifacts/gate-b/multi-turn-smoke.json
+        --output ../.local/test-artifacts/gate-b/multi-turn-smoke.json
 """
 from __future__ import annotations
 

@@ -12,8 +12,8 @@ evidence file must be produced.
 
 **Manual assistive-technology (screen-reader) verification is out of scope**
 for this portfolio MVP — a deliberate, recorded descope decision (no real
-users exist yet; see the product brief and `EXPERIENCE.md`'s Accessibility
-Floor). Accessibility is proven by the automated `accessibility_component_layer`
+users exist yet; see the accessibility floor in
+[UX-RULES.md](UX-RULES.md)). Accessibility is proven by the automated `accessibility_component_layer`
 and `accessibility_browser_layer` checks below; there is no manual pass in
 this runbook.
 
@@ -140,23 +140,23 @@ git status --porcelain      # must be empty
 
 # 1. Run the three suites, writing JUnit XML.
 cd backend
-uv run --frozen pytest --junitxml=../_bmad-output/test-artifacts/gate-a/pytest.xml
+uv run --frozen pytest --junitxml=../.local/test-artifacts/gate-a/pytest.xml
 
 cd ../frontend
 npx vitest run --reporter=junit \
-  --outputFile=../_bmad-output/test-artifacts/gate-a/vitest.xml
-PLAYWRIGHT_JUNIT_OUTPUT_NAME=../_bmad-output/test-artifacts/gate-a/playwright.xml \
+  --outputFile=../.local/test-artifacts/gate-a/vitest.xml
+PLAYWRIGHT_JUNIT_OUTPUT_NAME=../.local/test-artifacts/gate-a/playwright.xml \
   npx playwright test --reporter=junit
 # PowerShell equivalent of that last one (the VAR=value prefix is POSIX-only):
-#   $env:PLAYWRIGHT_JUNIT_OUTPUT_NAME = "../_bmad-output/test-artifacts/gate-a/playwright.xml"
+#   $env:PLAYWRIGHT_JUNIT_OUTPUT_NAME = "../.local/test-artifacts/gate-a/playwright.xml"
 #   npx playwright test --reporter=junit
 
 # 2. Generate.
 cd ../backend
 uv run --frozen python scripts/gate_a_readiness.py \
-  --pytest-xml     ../_bmad-output/test-artifacts/gate-a/pytest.xml \
-  --vitest-xml     ../_bmad-output/test-artifacts/gate-a/vitest.xml \
-  --playwright-xml ../_bmad-output/test-artifacts/gate-a/playwright.xml
+  --pytest-xml     ../.local/test-artifacts/gate-a/pytest.xml \
+  --vitest-xml     ../.local/test-artifacts/gate-a/vitest.xml \
+  --playwright-xml ../.local/test-artifacts/gate-a/playwright.xml
 
 # 3. When the registry changed, repeat steps 1 and 2 before committing.
 # The first report brings the on-disk registry identities current, but pytest's
@@ -184,10 +184,10 @@ after each finished case rather than once at teardown:
 
 ```bash
 cd frontend
-PLAYWRIGHT_JUNIT_OUTPUT_FILE=../_bmad-output/test-artifacts/gate-a/playwright.xml \
+PLAYWRIGHT_JUNIT_OUTPUT_FILE=../.local/test-artifacts/gate-a/playwright.xml \
   npx playwright test --reporter=./e2e/support/streaming-junit-reporter.mjs
 # PowerShell:
-#   $env:PLAYWRIGHT_JUNIT_OUTPUT_FILE = "../_bmad-output/test-artifacts/gate-a/playwright.xml"
+#   $env:PLAYWRIGHT_JUNIT_OUTPUT_FILE = "../.local/test-artifacts/gate-a/playwright.xml"
 #   npx playwright test --reporter=./e2e/support/streaming-junit-reporter.mjs
 ```
 
@@ -197,13 +197,13 @@ Note the different variable: the built-in reporter reads
 gitignored artifacts directory) precisely so a `playwright.xml` bound into
 `evidence/` can be re-derived by anyone.
 
-**Known limitation** — tracked in `deferred-work.md`: it has no `onEnd`
+**Known limitation:** it has no `onEnd`
 finalisation and hard-codes `errors="0"`, so a run that dies midway produces a
 file that is accurate about the cases that finished and silent about the ones
 that never started. Cross-check the case count against a plain `list` run before
 binding the result.
 
-The JUnit XML is written to `_bmad-output/test-artifacts/gate-a/` and is
+The JUnit XML is written to `.local/test-artifacts/gate-a/` and is
 gitignored: it is regenerable, noisy, and the report already carries the
 summarised result. It must never be written into `evidence/`.
 
@@ -225,11 +225,11 @@ git status --porcelain      # must be empty
 
 # 1. Capture a postgres run; 1.4 and 1.5 read their NFR35 measurements from it.
 cd backend
-uv run --frozen pytest -m postgres -s -q | tee ../_bmad-output/test-artifacts/gate-a/postgres.log
+uv run --frozen pytest -m postgres -s -q | tee ../.local/test-artifacts/gate-a/postgres.log
 
 # 2. Rebind all four, in one pass.
 uv run --frozen python scripts/regenerate_evidence.py \
-  --measurements ../_bmad-output/test-artifacts/gate-a/postgres.log
+  --measurements ../.local/test-artifacts/gate-a/postgres.log
 
 # 3. Commit the evidence on its own.
 ```

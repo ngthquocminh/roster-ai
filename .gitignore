@@ -51,8 +51,7 @@ dist/
 .claude/settings.local.json
 .claude/skills/
 
-# BMad: reinstallable skill-package mirror for Codex/Gemini (bmad-loop init
-# regenerates it) — same treatment as the already-ignored .claude/skills/
+# Skill copies for Codex and Gemini: reinstallable, like .claude/skills/
 .agents/skills/
 
 # Codex local tooling — project-local, reinstallable
@@ -74,13 +73,5 @@ dist/
 /.local/
 /.codeboarding/
 
-# Planning workspace (BMad config, plans, specs, stories, retros). Each of
-# _bmad/ and _bmad-output/ is its own nested git repository pushed to a private
-# remote, so none of it is ever published here. _bmad-output/test-artifacts/
-# also receives the JUnit XML the Gate A/B readiness reports consume; it must
-# never be written into evidence/.
-/_bmad/
-/_bmad-output/
-/.bmad-loop/
 # superpowers skills write specs and plans here by default.
 /docs/superpowers/

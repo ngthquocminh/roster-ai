@@ -6,7 +6,6 @@
 **/.pytest_cache
 frontend/node_modules
 frontend/dist
-_bmad-output
 evidence
 
 # Untracked local developer state. `Dockerfile` does `COPY backend/ backend/`,

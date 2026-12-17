@@ -234,7 +234,7 @@ for (const group of Object.keys(hookByGroup) as Array<keyof typeof hookByGroup>)
 
 it("gives a grounded response an author label and a keyboard-operable evidence control", async () => {
   // Task 13 places this here rather than in the component suite: the
-  // accessibility floor is proven by automated coverage alone (EXPERIENCE.md),
+  // accessibility floor is proven by automated coverage alone (docs/UX-RULES.md),
   // so the assertions belong with the other floor checks, and the focus ring is
   // asserted behaviourally rather than as a Tailwind class string.
   const { ActivityTimeline } = await import("@/features/chat/ActivityTimeline");
@@ -292,7 +292,7 @@ it("gives a grounded response an author label and a keyboard-operable evidence c
 
   render(<ActivityTimeline navigate={vi.fn()} items={[response] as never} />);
 
-  // EXPERIENCE.md:85 -- the block is distinguishable by author/type label.
+  // The block is distinguishable by author/type label.
   expect(screen.getByLabelText("ShiftMind response")).toBeInTheDocument();
 
   // Self-describing accessible name naming group, record, field/range, version.
@@ -405,7 +405,7 @@ it("makes the Draft card and its discontinuous commands independently identifiab
   expect(run).toHaveAccessibleDescription(/starts a bounded computation.*does not change the baseline/i);
   expect(save.parentElement).not.toBe(discard.parentElement);
   // Structural, not merely visual: the rule between the edit commands and the
-  // run/discard commands has to be reportable. EXPERIENCE.md makes automated
+  // run/discard commands has to be reportable. docs/UX-RULES.md makes automated
   // coverage the only proof.
   expect(within(region).getByRole("separator")).toBeInTheDocument();
   // The version and lifecycle state sit beside the title as one readable line.

@@ -669,7 +669,7 @@ def test_main_refuses_to_report_success_over_its_own_unbound_output(
 
     Regression for a Story 3.12 review miss: the readiness report was generated
     while HEAD was a docs-only commit, so `code.git_commit` touched no code
-    file. `_is_code_path` excludes `docs/`, `evidence/`, `_bmad-output/` and
+    file. `_is_code_path` excludes `docs/`, `evidence/` and
     `*.md`, so the artifact proved nothing about the behaviour it measured —
     and `main()` still printed `gate_a_passed: true` and exited 0. The repo-wide
     convention sweep caught it, but only on a later run; CI found it, a human

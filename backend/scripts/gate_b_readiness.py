@@ -12,13 +12,13 @@ Usage (order matters, see docs/EVIDENCE-CONVENTION.md and docs/TESTING.md)::
 
     git commit code                         # clean tree before measuring
     # live evidence, NFR35 regeneration, then JUnit at the bound commit:
-    uv run --frozen pytest --junitxml=../_bmad-output/test-artifacts/gate-b/pytest.xml
-    uv run --frozen pytest -m postgres -s --junitxml=../_bmad-output/test-artifacts/gate-b/postgres.xml
+    uv run --frozen pytest --junitxml=../.local/test-artifacts/gate-b/pytest.xml
+    uv run --frozen pytest -m postgres -s --junitxml=../.local/test-artifacts/gate-b/postgres.xml
     uv run --frozen python scripts/gate_b_readiness.py \\
-        --pytest-xml ../_bmad-output/test-artifacts/gate-b/pytest.xml \\
-        --postgres-xml ../_bmad-output/test-artifacts/gate-b/postgres.xml \\
-        --vitest-xml ../_bmad-output/test-artifacts/gate-b/vitest.xml \\
-        --playwright-xml ../_bmad-output/test-artifacts/gate-b/playwright.xml \\
+        --pytest-xml ../.local/test-artifacts/gate-b/pytest.xml \\
+        --postgres-xml ../.local/test-artifacts/gate-b/postgres.xml \\
+        --vitest-xml ../.local/test-artifacts/gate-b/vitest.xml \\
+        --playwright-xml ../.local/test-artifacts/gate-b/playwright.xml \\
         --code-from ../evidence/story-1.4/nfr35-scenario-data-load.json
 
 `--code-from` names evidence regenerated at HEAD (here, an NFR35 file written
@@ -101,7 +101,7 @@ _DECLARED_BINDINGS = {
     "prompt": "versioned golden prompts; live prompts bound in each live evidence file",
     "tool": "every installed capability module (application/capabilities/installed.py)",
     "policy": (
-        "Release Gate table, Gate B rows (epics.md); NFR28 floors amended by "
+        "Release Gate table, Gate B rows (docs/RELEASE-GATES.md); NFR28 floors amended by "
         "Story 5.13 D4-D6; AD-16 live-conversation verdict; NFR27 bindings"
     ),
     "application": "local backend and frontend source tree at the bound commit",
@@ -111,7 +111,7 @@ _DECLARED_BINDINGS = {
 HONEST_GAPS: tuple[str, ...] = (
     "NFR35 with tracing on is unmeasured: every measurement and CI run is keyless "
     "(LOGFIRE_TOKEN unset), so Story 5.9's tracing is not installed (D7; "
-    "deferred-work.md, revisit at the first hosted measurement or Story 6.4).",
+    "revisit at the first hosted measurement or Story 6.4).",
     "NFR35 1.4/1.5 tests time around TestClient.get (client-side clock), not the "
     "protocol's server-side request receipt (D7).",
     "Hosted latency (NFR17) is not a Gate B row and is not measured here.",
@@ -777,7 +777,7 @@ def build_report(
     return {
         "story": "5.13",
         "gate": "B",
-        "requirements": ["Release Gate (epics.md) Gate B rows", "NFR27", "NFR28", "NFR35", "AD-16"],
+        "requirements": ["Release Gate (docs/RELEASE-GATES.md) Gate B rows", "NFR27", "NFR28", "NFR35", "AD-16"],
         "measurement_date": measurement_date or date.today().isoformat(),
         "accountable_owner": "Evaluation/QA",
         "rows": rolled,

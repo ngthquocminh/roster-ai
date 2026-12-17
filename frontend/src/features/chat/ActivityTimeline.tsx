@@ -343,7 +343,7 @@ const TERMINAL_LABELS: Record<string, string> = {
 
 /** The model's own closed-vocabulary refusal cause. Rendering it keeps three
  * genuinely different answers from collapsing into one "Refusal" label, which
- * is the outcome-collapsing EXPERIENCE.md's Voice and Tone table forbids. Safe
+ * is the outcome-collapsing docs/UX-RULES.md forbids. Safe
  * because the vocabulary is closed: the model selects, these strings are ours. */
 const REFUSAL_LABELS: Record<string, string> = {
   unsupported_request: "Not supported",

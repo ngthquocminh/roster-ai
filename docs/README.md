@@ -9,8 +9,13 @@ One owner per audience prevents drift.
   [walkthrough](WALKTHROUGH.md), [architecture](ARCHITECTURE.md), setup,
   configuration, and the API pointer. Diagrams referenced by the README live in
   `docs/assets/`.
-- **Planning lifecycle and implementation records** (stories, specs, retros)
-  are kept in a private planning repository, not here. Story and decision
-  numbers in code comments refer to it.
+- **Architecture decisions** are in [`adr/`](adr/README.md), one short file each.
+  Comments cite them as `AD-n` and `EAD-n`.
+- **[Interface rules](UX-RULES.md)** are cited as `UX-DRn`.
+- **`docs/agents/`** configures the engineering skills: where tickets live and
+  which domain docs to read.
+- **Planning records** (requirements, stories, retros, tickets) are kept in a
+  private repository, not here. `Story n.n`, `FR-n`, `NFR-n` and "Epic n" in
+  comments refer to it; the comment itself should say what matters.
 - **Superseded designs** (the v0.3/v0.4 stack and its task-level provider
   seam) were removed; they remain in git history.

@@ -23,10 +23,8 @@ Authority is deliberately divided three ways:
 
 For the reviewer journey and proof links, see [the walkthrough](WALKTHROUGH.md).
 
-The numbered architecture decisions (`AD-n`) cited in code comments are kept in
-the project's private planning record, not in this repository. This document
-and the architecture tests are the public statement of the boundaries those
-decisions produced.
+The numbered decisions (`AD-n`, `EAD-n`) cited in code comments are in
+[adr/](adr/README.md).
 
 The CP-SAT model itself (data pipeline, domain types, variables, constraints and
 the lexicographic objective) is described in [SOLVER-MODEL.md](SOLVER-MODEL.md).

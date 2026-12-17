@@ -108,7 +108,7 @@ export function EvidenceTargetPanel({
         : "record";
   const focusKey = settledState ? `${targetKey}|${settledState}` : null;
 
-  // EXPERIENCE.md:137 — focus lands AFTER the row/window loads, never on an
+  // UX-DR27 — focus lands AFTER the row/window loads, never on an
   // empty box. ScenarioWorkspace.tsx:26-30 documents why a second effect firing
   // here interrupts a screen reader mid-announcement. The region ref is shared
   // by the record and by every terminal exception state, so when an error

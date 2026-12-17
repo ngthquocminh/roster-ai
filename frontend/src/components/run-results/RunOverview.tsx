@@ -52,7 +52,7 @@ export function RunOverview({ candidate, candidateVersionId, baselineVersion, st
         <div className="space-y-1">
           <Button className="min-h-11" disabled={stale || pendingApproval || requestPending} onClick={onRequestApproval} type="button">Request approval</Button>
           {stale ? <p className="text-xs text-muted-foreground">Comparison is stale — refresh before requesting approval.</p> : null}
-          {/* Text, never colour alone (EXPERIENCE.md Accessibility Floor); the
+          {/* Text, never colour alone (docs/UX-RULES.md); the
               unknown case says so rather than borrowing the pending copy —
               "already pending" would be a claim we cannot support when the read
               failed. */}

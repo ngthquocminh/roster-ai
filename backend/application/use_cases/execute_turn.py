@@ -330,7 +330,7 @@ def terminal_outcome(outcome: AgentRunOutcomeV1) -> TerminalOutcomeV1 | None:
                 # The model's own closed-vocabulary reason is carried through so
                 # the three values are observable. Without this the planner saw
                 # one "Refusal" label for all three, which is exactly the
-                # "collapse distinct outcomes" EXPERIENCE.md forbids, and made
+                # collapse of distinct outcomes docs/UX-RULES.md forbids, and made
                 # Task 1's AD-3 argument for excluding "unauthorized" moot --
                 # there is nothing to leak if nothing is rendered.
                 refusal_reason=outcome.refusal.reason,
