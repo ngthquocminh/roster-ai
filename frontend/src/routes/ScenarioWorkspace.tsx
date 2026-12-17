@@ -130,7 +130,7 @@ export function ScenarioWorkspace() {
         <main className="mx-auto max-w-6xl px-6 py-8">
           {query.isError ? (
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-destructive/40 px-3 py-2">
-              {/* EXPERIENCE.md:122 Scenario Data row — the approved stale label for
+              {/* docs/UX-RULES.md — the approved stale label for
                   a surface in this workspace. Only the message is a live region;
                   the control stays outside it. */}
               <span className="text-sm" role="status">

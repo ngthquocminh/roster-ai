@@ -13,10 +13,10 @@ uv run python -m evals.live_conversations.suite \
   --judge-model 'typesafe:jev-1.13.0' \
   --reasoning-effort low --repetitions 3 \
   --spend-limit-usd <approved ceiling> --prior-spend-usd <real OpenRouter + TypeSafe usage> \
-  --output ../_bmad-output/test-artifacts/live-matrix.json
+  --output ../.local/test-artifacts/live-matrix.json
 
 uv run python -m evals.live_conversations.evidence \
-  ../_bmad-output/test-artifacts/live-matrix.json --accept-finding B:5
+  ../.local/test-artifacts/live-matrix.json --accept-finding B:5
 ```
 
 The suite is opt-in and paid: it is never selected by `pytest`. It builds the API and web images once, then each execution brings up and tears down its own Compose stack (Postgres, API, worker, web) and drives the authenticated HTTP conversation path — no doubles, no stubs. Scenario B runs the real CP-SAT solver and a real approval. Keys come from `backend/.env`; nothing is printed.
@@ -106,7 +106,7 @@ With `LOGFIRE_TOKEN` (and `LOGFIRE_BASE_URL` for an EU project) in `backend/.env
 
 ```bash
 cd backend
-uv run python -m evals.live_conversations.logfire_publish ../_bmad-output/test-artifacts/<run>.json
+uv run python -m evals.live_conversations.logfire_publish ../.local/test-artifacts/<run>.json
 ```
 
 The input is the **raw run report** `suite.py --output` wrote, never the `evidence/story-5.7/…` document (it has no conversation IDs). It needs `LOGFIRE_TOKEN` (and `LOGFIRE_BASE_URL` for an EU project) in `backend/.env`. It writes:

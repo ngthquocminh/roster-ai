@@ -14,8 +14,7 @@ Sits beside [`EVIDENCE-CONVENTION.md`](EVIDENCE-CONVENTION.md) and
 [`GATE-A-RUNBOOK.md`](GATE-A-RUNBOOK.md).
 
 Anchors below name a file and a symbol rather than a line, so they survive the
-code moving. Ledger references are `deferred-work.md:<line>`, matching that
-file's own convention.
+code moving.
 
 ---
 
@@ -108,8 +107,8 @@ question mentions.** A metric is dimension-bound; a planner's question is not.
 | "How many people are required here?" (`indirect`) | demand | `required_headcount_minutes` → `minutes` | optional |
 | "How much staffed time is on this task?" | assignments | `staffed_minutes` → `minutes` | **MUST be omitted** |
 | "Who can do this task?" | workers | `qualified_worker_count` → `workers` (horizon-wide, takes **no** window) | **MUST be omitted** |
-| "How many *people* are working?" (headcount, not minutes) | assignments | **none today** — computable, deliberately not added (`deferred-work.md:196`) | — |
-| "Are we short?" | — | **none** — see §4 (`deferred-work.md:198`) | — |
+| "How many *people* are working?" (headcount, not minutes) | assignments | **none today** — computable, deliberately not added | — |
+| "Are we short?" | — | **none** — see §4 | — |
 
 ### The rule story authors get wrong
 
@@ -154,7 +153,7 @@ branch would refuse on every task and ship as dead code.
 
 The absence is recorded in code, not only here:
 `backend/application/contracts/grounding.py` — the `NOTE on what is
-deliberately ABSENT` comment inside `MetricV1`. Ledger: `deferred-work.md:198`.
+deliberately ABSENT` comment inside `MetricV1`.
 
 ### Before `shortfall_minutes` can return, all four must hold
 
@@ -184,11 +183,10 @@ Owner: **Epic 3**, once CP-SAT supplies the per-worker rate.
 4. Do not compare a demand-side value with an assignment-side value (§4).
 5. Windows are half-open minute intervals compared by **overlap**. Do not push
    a window into the projection — `DEMAND_FILTERS` publishes only containment
-   keys and would silently drop partially-overlapping rows
-   (`deferred-work.md:186`).
+   keys and would silently drop partially-overlapping rows.
 6. `MetricV1` is a **closed vocabulary persisted inside conversation
    payloads**. Adding, renaming, or removing a member is a contract change,
-   not a refactor (`deferred-work.md:194`).
+   not a refactor.
 7. State in the story which rule above the work relies on. If a rule you need
    is not written here, it is not written anywhere — record it before
    implementing against it.

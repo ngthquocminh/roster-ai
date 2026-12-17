@@ -8,7 +8,7 @@ From a clean clone, run `docker compose up -d --build`, open `http://localhost:8
 
 ## Architecture boundary
 
-ShiftMind is a hexagonal modular monolith: dependencies point inward, so domain and application code stay free of framework and concrete-provider types. The boundary is mechanically enforced — `backend/tests/architecture/` sweeps the packages for forbidden imports — with named exceptions carried in that suite's `ALLOWED_LEAKS` rather than waived silently. Three ports under `backend/application/ports/` currently import SQLAlchemy's `Connection` and are recorded there; closing them is tracked in the deferred-work ledger. The boundaries are described in [ARCHITECTURE.md](ARCHITECTURE.md).
+ShiftMind is a hexagonal modular monolith: dependencies point inward, so domain and application code stay free of framework and concrete-provider types. The boundary is mechanically enforced — `backend/tests/architecture/` sweeps the packages for forbidden imports — with named exceptions carried in that suite's `ALLOWED_LEAKS` rather than waived silently. That list is currently empty. The boundaries are described in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## The governed loop, end to end over real HTTP — captured 2026-09-09
 

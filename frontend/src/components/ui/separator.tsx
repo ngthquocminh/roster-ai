@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
  * A real separator, not a decorative rule.
  *
  * The Draft card uses this to make revise structurally discontinuous from
- * reject (UX-DR35), and `EXPERIENCE.md` makes automated coverage the only
+ * reject (UX-DR35), and `docs/UX-RULES.md` makes automated coverage the only
  * accepted proof of that. An `aria-hidden` div carries no such semantics, so
  * the discontinuity existed only visually. `role="separator"` with an explicit
  * orientation is what an assistive technology can actually report.

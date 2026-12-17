@@ -257,7 +257,7 @@ def _in_scope(path: str) -> bool:
     # `evidence/**` holds generated measurement records (Story 5.2's report
     # names the content modes it proved); no process reads them as config.
     return not (
-        path.startswith(("docs/", "_bmad-output/", "backend/tests/", "evidence/"))
+        path.startswith(("docs/", "backend/tests/", "evidence/"))
         or path.endswith(".md")
     )
 

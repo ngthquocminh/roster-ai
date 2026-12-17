@@ -29,7 +29,6 @@ def override(tmp_path):
 def test_the_default_override_is_a_tracked_file_the_suite_can_always_find():
     assert DEFAULT_OVERRIDE_FILE.is_file()
     assert 'evals/live_conversations/' in DEFAULT_OVERRIDE_FILE.as_posix()
-    assert '_bmad-output' not in DEFAULT_OVERRIDE_FILE.as_posix()
 
 
 def test_it_records_model_endpoint_effort_and_override_identity(override):

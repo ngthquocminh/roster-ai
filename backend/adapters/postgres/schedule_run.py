@@ -380,7 +380,7 @@ class PostgresScheduleRunRepository:
         # rather than the transition's. `occurred_at` stays overridable for a
         # caller that genuinely owns the instant, but no transition writer
         # passes one now. `schedule_run.finished_at` keeps its own clock; that
-        # divergence is pre-existing and tracked in deferred-work.
+        # divergence predates this and is not fixed here.
         when = occurred_at or datetime.now(timezone.utc)
         activity = RunProgressActivityV1(
             activity_id=uuid4(),
@@ -691,7 +691,7 @@ class PostgresScheduleRunRepository:
                 "finalize_schedule_run._terminal, which maps it without knowing the "
                 "current status. Story 3.5 shipped persistence and replay, not this "
                 "root cause; it stays owned by the first story that raises the "
-                "wall-time limit (deferred-work)."
+                "wall-time limit."
             )
         raise RunTransitionConflictError(
             f"schedule run is {current_status}, expected {expected_status}"

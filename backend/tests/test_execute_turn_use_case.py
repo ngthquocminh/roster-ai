@@ -464,8 +464,7 @@ def test_terminal_taxonomy_keeps_every_reachable_reason_distinct(
 
 # Values `AgentFailureReasonV1` declares that NO branch in `backend/agent/`
 # emits today. Each needs an owner, not merely a mention: a declared-but-
-# unemittable reason is the "declared and entirely unimplemented" shape
-# `deferred-work.md:7` records.
+# unemittable reason is declared and entirely unimplemented.
 UNEMITTED_AGENT_FAILURE_REASONS = {
     "cancelled": (
         "AgentRun cancellation has AD-7 edges (`agent_queued`/`agent_running` "

@@ -542,8 +542,8 @@ def test_seed_cases_cover_allow_and_consequential_approval() -> None:
     assert "demonstration" in {case.capability for case in cases}
 
 
-# NFR28's floor reads on ALLOWED PRODUCT capabilities (prd.md:191-202 lists the
-# six-capability MVP catalogue). Capabilities present in the dataset that are not
+# NFR28's floor reads on ALLOWED PRODUCT capabilities (the MVP catalogue has
+# six). Capabilities present in the dataset that are not
 # product capabilities are exempt — but the exemption is declared here with its
 # reason, never inferred from a name at the point of use.
 MVP_PRODUCT_CAPABILITIES = {
@@ -561,7 +561,7 @@ MVP_PRODUCT_CAPABILITIES = {
 }
 NON_PRODUCT_CAPABILITIES = {
     # A harness-proof module, not a product capability: Story 2.2 seeded exactly
-    # two schema cases and epics.md:1527 forbids padding a dataset to clear a
+    # two schema cases and the plan forbids padding a dataset to clear a
     # threshold. Its installation is removable by composition; the cases are not.
     "demonstration",
 }
@@ -1293,9 +1293,8 @@ def test_every_golden_case_field_is_read_by_evaluation_or_reporting() -> None:
     assert not unread, f"GoldenCase fields unread by evaluators/reporting: {sorted(unread)}"
 
     # A textual mention is not a reading: a field named only in a comment, a log
-    # string or a dead branch satisfies the sweep above. `deferred-work.md:11`
-    # calls a required field read by no evaluator the most deceptive shape
-    # available, so the oracle-bearing fields are additionally proven to CHANGE
+    # string or a dead branch satisfies the sweep above. A required field
+    # read by no evaluator is the most deceptive shape available, so the oracle-bearing fields are additionally proven to CHANGE
     # a verdict when they change.
     baseline = case_from_mapping(_case_payload())
     outcome = _run_case(baseline)

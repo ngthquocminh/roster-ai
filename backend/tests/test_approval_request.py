@@ -269,5 +269,5 @@ def test_scheduling_baseline_is_the_only_granted_module_declaring_an_approval_po
         f"{consequential} declare an approval policy on the request path. Every "
         "consequential capability needs its own persisted pending-call payload "
         "and a decision path that can drain it; adding one without that repeats "
-        "the Story 2.9 stopgap. See Decision 9 and deferred-work.md."
+        "the Story 2.9 stopgap. See docs/adr/0029."
     )

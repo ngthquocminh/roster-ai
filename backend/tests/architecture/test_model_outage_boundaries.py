@@ -172,7 +172,7 @@ def test_only_the_exact_declared_modules_bridge_to_the_agent_boundary() -> None:
     * `application/use_cases/execute_turn.py` is reached only through that same
       `api/routers/conversations.py` hop.
 
-    Reviewed and accepted 2026-08-24; see `deferred-work.md` for the owner.
+    Reviewed and accepted 2026-08-24.
     """
     assert set(_agent_bridges()) == ACCEPTED_AGENT_BRIDGES
 
@@ -676,7 +676,7 @@ def test_solver_service_failure_keeps_its_own_problem_surface(
         app.dependency_overrides.clear()
         app.dependency_overrides.update(previous)
 
-    # EXPERIENCE.md:270 -- a solver/service failure must surface its OWN problem
+    # docs/UX-RULES.md -- a solver/service failure must surface its OWN problem
     # code and none of the model-outage surface's copy. Asserting `code !=
     # "agent_unavailable"` after asserting `code == "scenario_unavailable"` was a
     # tautology that could not go red (Story 3.9 review).

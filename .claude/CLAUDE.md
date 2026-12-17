@@ -9,21 +9,19 @@ it, and OR-Tools CP-SAT alone builds the schedule. What it is and how it works:
 
 | Topic | Source |
 |---|---|
-| Architecture decisions and invariants (normative) | `_bmad-output/planning-artifacts/architecture/architecture-ShiftMind-2026-07-22/ARCHITECTURE-SPINE.md` |
+| Architecture decisions (`AD-n`, `EAD-n`) | `docs/adr/` |
 | Trust boundaries and hexagonal layering | `docs/ARCHITECTURE.md` (enforced by `backend/tests/architecture/`) |
 | Setup, commands, codegen, Protocol seams | `docs/DEVELOPMENT.md`, `docs/GETTING-STARTED.md` |
 | Env vars and settings | `docs/CONFIGURATION.md` |
 | Test suites, live eval, mocking convention | `docs/TESTING.md` |
 | Demand family/unit rules | `docs/DOMAIN-MODEL.md` |
+| Interface rules (`UX-DRn`), accessibility floor | `docs/UX-RULES.md` |
 | Stack and versions | `backend/pyproject.toml`, `frontend/package.json` |
 
-**Planning workspace is private.** `_bmad/` (BMad config) and `_bmad-output/`
-(PRDs, architecture spine, epics, stories, specs, retros) are gitignored here.
-Each is its own nested git repository with a private remote, so commit planning
-changes inside that folder (`git -C _bmad-output commit ...`), never in this repo.
-They exist only in local checkouts; cloud sessions don't have them. Never quote
-their content into tracked files, and cite them in public docs only by story or
-decision number.
+**This repository is public; planning is private.** Old requirements, stories and
+retros live in a separate private repository, checked out locally at `../planning/`
+(cloud sessions don't have it). `Story n.n`, `FR-n` and `NFR-n` in comments refer to it.
+Never copy its content, or the text of a ticket, into tracked files, commits or PRs.
 
 Chat and LLM work goes through `backend/agent/` (PydanticAI `AgentRuntime`) and
 `backend/application/`. The v0.3/v0.4 SQLite stack and its `LLMProvider` seam were
@@ -38,8 +36,7 @@ removed; don't reintroduce them.
 Cite it; never re-derive the rule from adapter code. Re-deriving it caused five of
 Story 2.7's nine decision-grade review findings. A headcount question about
 outbound/inbound work is **valid** and is answered from assignments, not demand,
-so don't guard by family. (Auto-loaded into create-story, dev-story and code-review via
-`_bmad/custom/*.toml`.)
+so don't guard by family.
 
 ### Evidence files (`evidence/**/*.json`)
 
@@ -47,14 +44,19 @@ Follow `docs/EVIDENCE-CONVENTION.md`: **commit the code, then measure, then
 generate with `backend/scripts/evidence_binding.py`, then commit the evidence
 separately.** Never hand-type an evidence file. Gate A operations are in
 `docs/GATE-A-RUNBOOK.md`. Manual assistive-technology verification is descoped;
-accessibility is proven by automated coverage alone (see the Accessibility Floor in
-`_bmad-output/planning-artifacts/ux-designs/ux-ShiftMind-2026-07-22/EXPERIENCE.md`).
+accessibility is proven by automated coverage alone (see `docs/UX-RULES.md`).
 
 ### Docker compose in a Claude Code cloud sandbox
 
 Plain `docker compose up -d --build` fails there because of sandbox networking,
 not app bugs. Run `.claude/sandbox/docker-dev.sh` instead, and see
 `.claude/sandbox/README.md` for why. Don't re-diagnose it from scratch.
+
+## Agent skills
+
+- **Issue tracker:** GitHub issues on a private repository, never on this one. Read `docs/agents/issue-tracker.md` before any `gh issue` command.
+- **Triage labels:** the default five. See `docs/agents/triage-labels.md`.
+- **Domain docs:** single context. See `docs/agents/domain.md`.
 
 ## Conventions
 

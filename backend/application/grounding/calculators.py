@@ -190,7 +190,7 @@ def _demand_filters(
     partially overlap the window -- rows `interval_overlap_minutes` counts
     correctly -- turning a fail-closed bound error into a wrong number wearing
     a valid evidence locator. Expressing overlap needs `start_minute_lt` /
-    `end_minute_gt` on the adapter; see `deferred-work.md`.
+    `end_minute_gt` on the adapter, which nothing provides yet.
     """
     filters: list[tuple[str, str | int]] = [("task_id", task_id)]
     if arguments.family is not None:

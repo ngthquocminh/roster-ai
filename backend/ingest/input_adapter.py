@@ -2,7 +2,7 @@
 
 Consumes the materialized `Outbound Workload` / `Inbound Workload` /
 `Indirect Workforce Requirement` tables (we do NOT regenerate demand from
-Order Volume — see design.md). Everything is clipped to the scenario horizon.
+Order Volume). Everything is clipped to the scenario horizon.
 """
 from __future__ import annotations
 

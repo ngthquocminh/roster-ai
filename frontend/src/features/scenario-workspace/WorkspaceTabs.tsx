@@ -5,7 +5,7 @@ type WorkspaceTabsProps = Readonly<{ scenarioId: string }>;
 
 export function WorkspaceTabs({ scenarioId }: WorkspaceTabsProps) {
   const resultsExplanationId = useId();
-  // The Results tab points at the run being viewed (EXPERIENCE.md); with no run
+  // The Results tab points at the run being viewed; with no run
   // in the URL it stays disabled. `Runs` is `end`-matched so it is not also
   // highlighted while a run's results are open.
   const selectedRunId = useMatch("/scenarios/:scenarioId/runs/:runId")?.params

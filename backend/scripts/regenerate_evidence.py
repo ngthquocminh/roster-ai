@@ -101,39 +101,21 @@ _MEASUREMENT_MARKERS = {
     ),
 }
 
-_STORY_FILES = {
+#: The commit a story started from, for evidence that records it. Story 1.10 lost
+#: this in an earlier rebind, leaving only a 7-character abbreviation in prose that
+#: no audit can resolve. It is a literal because the story file it was read from is
+#: no longer in this checkout, and a missing file used to drop the value silently.
+_BASELINE_COMMITS = {
     "evidence/story-1.10/scenario-data-accessibility-and-responsiveness.json": (
-        "_bmad-output/implementation-artifacts/"
-        "1-10-prove-scenario-data-accessibility-and-responsiveness.md"
+        "f27bafdccce7e29ae377908154f74d3141c02f2b"
     ),
 }
-
-_BASELINE_RE = re.compile(r"^baseline_commit:\s*(\S+)\s*$", re.MULTILINE)
 
 
 def declared_from(document: dict[str, Any]) -> dict[str, Any]:
     """Recover the prose bindings a file already carries."""
     existing = document.get("version_bindings") or {}
     return {k: v for k, v in existing.items() if k not in _NOT_DECLARED}
-
-
-def baseline_commit_for(relative: str, repo_root: Path) -> str | None:
-    """Read a story's `baseline_commit` from its own frontmatter.
-
-    Story 1.10 carried this inside `version_bindings.code` and lost it in the
-    Task 7 rebind, leaving its prose ("47 files passed ... at f27bafd") as the
-    only surviving trace — a 7-character abbreviation inside a sentence, which
-    no audit can resolve. Read from the story file so it is derived rather than
-    restored as a literal here.
-    """
-    story_file = _STORY_FILES.get(relative)
-    if not story_file:
-        return None
-    path = repo_root / story_file
-    if not path.is_file():
-        return None
-    match = _BASELINE_RE.search(path.read_text(encoding="utf-8"))
-    return match.group(1) if match else None
 
 
 def measurement_platform() -> dict[str, str]:
@@ -204,7 +186,7 @@ def regenerate(
         path = repo_root / relative
         document = json.loads(path.read_text(encoding="utf-8"))
         documents[relative] = document
-        baseline = baseline_commit_for(relative, repo_root)
+        baseline = _BASELINE_COMMITS.get(relative)
         bindings[relative] = resolve_bindings(
             declared_from(document),
             repo_root=repo_root,

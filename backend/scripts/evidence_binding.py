@@ -1,6 +1,6 @@
 """Shared NFR27 version-binding resolution for evidence reports.
 
-Deliberately generic, not Gate-A-specific. `epics.md:1578-1597` names
+Deliberately generic, not Gate-A-specific. The plan names
 Story 5.3's image binding and
 `evidence/epic-5/release-gate-report.json` as future consumers, so anything
 that knows about Gate A belongs in the caller, not here.
@@ -733,7 +733,8 @@ def _evaluation_dataset_binding(
 #: Paths that carry no product code. A commit touching only these proves
 #: nothing about the behaviour an evidence file claims to have measured —
 #: `evidence/story-1.10` recorded a `docs(1-10): create story context` commit,
-#: which is exactly the failure this catches.
+#: which is exactly the failure this catches. `_bmad-output/` and `.planning/` are gone
+#: from the tree but not from history: commits that touched only them are still audited.
 _NON_CODE_PREFIXES = ("_bmad-output/", "docs/", "evidence/", ".planning/")
 _NON_CODE_SUFFIXES = (".md",)
 

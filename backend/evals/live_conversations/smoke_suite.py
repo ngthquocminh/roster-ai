@@ -10,6 +10,7 @@ from uuid import uuid4
 
 from dotenv import dotenv_values
 
+from evals.live_conversations.configuration import DEFAULT_OVERRIDE_FILE
 from evals.live_conversations.fixtures import prepare_candidate, prepare_initial_baseline
 from evals.live_conversations.facts import read_group
 from evals.live_conversations.http_client import ApplicationConversation
@@ -37,7 +38,7 @@ def _args(argv=None):
     parser.add_argument('--prior-spend-usd', type=float, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--override-file', type=Path,
-                        default=ROOT / '_bmad-output/test-artifacts/story-5-7.compose.override.yml')
+                        default=DEFAULT_OVERRIDE_FILE)
     args = parser.parse_args(argv)
     # Compose runs from the repository root (see suite._arguments).
     args.override_file = args.override_file.resolve()

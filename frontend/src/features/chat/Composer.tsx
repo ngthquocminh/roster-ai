@@ -5,7 +5,7 @@ import { InlineAlert } from "@/components/primitives/InlineAlert";
 import { Button } from "@/components/ui/button";
 
 /**
- * Composer contract, verbatim from EXPERIENCE.md's *Keyboard and focus*:
+ * Composer contract, from docs/UX-RULES.md:
  * `Enter` inserts a new line; `Ctrl+Enter` / `Command+Enter` sends. The visible
  * Send button is always available when sending is valid. Sending never triggers
  * Run optimization or approval — this component ships Send and nothing else

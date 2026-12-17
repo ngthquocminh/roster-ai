@@ -31,7 +31,7 @@ class FatalJobError(ValueError):
 
 #: Deterministic causes: replaying the job reproduces them exactly, so the
 #: attempt is worth ending permanently rather than re-leasing forever at the
-#: head of the queue (`deferred-work.md:291`, the defect terminal `failed` was
+#: head of the queue (the defect terminal `failed` was
 #: added for). Everything else -- a dropped connection, a saturated pool, a
 #: serialization failure, a blip on commit -- is transient: the job is left
 #: `leased`, its lease lapses, and `lease_next_job` recovers and recomputes it,
@@ -74,7 +74,7 @@ SCOPE_CONTROLS = (
     # `lease_seconds` must exceed the solver budget or every long solve fences
     # itself out. `DEFAULT_LEASE_SECONDS` is a floor, not the ceiling AD-8
     # wants: Story 3.6's AC requires application-owned ceilings for solver time
-    # and total elapsed time (epics.md:1000-1003).
+    # and total elapsed time.
     "COVERS: ceilings:lease_seconds_validated_at_process_start"
 )
 
@@ -262,7 +262,7 @@ def _execute_leased_schedule_run(
         # and `mark_running`'s compare-and-set. Losing that CAS is recoverable:
         # re-read once and route through the same branches. Raising instead
         # would leave the job `leased` with no terminal status for a full lease
-        # period -- `JobStatusV1` has no failure member (deferred-work).
+        # period -- `JobStatusV1` has no failure member.
         for attempt in (1, 2):
             state = repository.get_run_state(
                 runtime_connection,

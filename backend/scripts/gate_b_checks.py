@@ -43,8 +43,7 @@ Runner = Literal["pytest", "pytest-postgres", "vitest", "playwright"]
 Freshness = Literal["code_ancestor"]
 
 #: Story 5.13 D4 — the golden-dataset ratchet floor, replacing NFR28's 50.
-#: Reason (recorded verbatim in prd.md §7, requirements-inventory.md NFR28 and
-#: docs/RELEASE-GATES.md): the 50 assumed golden-case contributions from Stories 3.10–3.12
+#: Reason (recorded in docs/RELEASE-GATES.md): the 50 assumed golden-case contributions from Stories 3.10–3.12
 #: and 4.5, and those stories deliberately added none, because their invariants
 #: are not model-reachable and are proven as PostgreSQL proof nodes (4.5
 #: Decision 11). Multi-turn cases are versioned and graded by the same
